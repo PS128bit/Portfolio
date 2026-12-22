@@ -2356,3 +2356,578 @@ body,
     stroke-dashoffset: 0;
   }
 }
+
+/* ───────────── ApexUCL live demo (/apexucl) ───────────── */
+.lg {
+  min-height: 100vh;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.lg-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--emerald-900);
+  color: var(--white);
+}
+
+.lg-top-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.lg-back {
+  color: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.lg-back:hover {
+  color: var(--gold-light);
+}
+
+.lg-intro {
+  padding: clamp(40px, 7vw, 80px) 0 28px;
+}
+
+.lg-kicker {
+  margin: 0 0 10px;
+  font-family: var(--pixel);
+  font-size: 12px;
+  color: var(--accent-text);
+}
+
+.lg-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(44px, 8vw, 92px);
+  line-height: 0.92;
+  color: var(--heading);
+  letter-spacing: -0.01em;
+}
+
+.lg-lede,
+.lg-small {
+  max-width: 66ch;
+}
+
+.lg-lede {
+  margin: 20px 0 10px;
+  font-size: 19px;
+}
+
+.lg-small {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.lg-small a,
+.lg-rules a {
+  color: var(--link);
+}
+
+/* matchday strip */
+.lg-days {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(64px, 1fr));
+  gap: 6px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lg-day {
+  display: grid;
+  gap: 2px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.lg-day:hover {
+  border-color: var(--emerald-600);
+}
+
+.lg-day.past {
+  color: var(--ink);
+}
+
+.lg-day.on {
+  background: var(--emerald-900);
+  border-color: var(--emerald-900);
+  color: var(--white);
+}
+
+.lg-day-n {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.lg-day.on .lg-day-n {
+  color: var(--gold-light);
+}
+
+.lg-day-date {
+  font-size: 12px;
+}
+
+/* two panels */
+.lg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 48px;
+}
+
+.lg-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.lg-fixtures {
+  position: sticky;
+  top: 80px;
+}
+
+.lg-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lg-panel-head h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 26px;
+  color: var(--heading);
+}
+
+.lg-panel-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* fixtures */
+.lg-matches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lg-match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 10px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.2s;
+}
+
+.lg-match.lit {
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+}
+
+.lg-match.changed {
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.lg-team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.lg-team.home {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.lg-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lg-code {
+  display: none;
+  font-weight: 700;
+}
+
+.lg-crest {
+  object-fit: contain;
+}
+
+.lg-shield {
+  flex: none;
+  color: var(--ink);
+}
+
+.lg-score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lg-dash {
+  color: var(--ink-soft);
+}
+
+.lg-step {
+  display: grid;
+  grid-template-columns: 22px 28px 22px;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--emerald-950);
+  color: var(--white);
+}
+
+.lg-step button {
+  height: 34px;
+  border: 0;
+  background: none;
+  color: var(--gold-light);
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+.lg-step button:hover:not(:disabled) {
+  opacity: 1;
+}
+
+.lg-step button:disabled {
+  opacity: 0.15;
+  cursor: default;
+}
+
+.lg-step button:first-child {
+  order: 3;
+}
+
+.lg-step output {
+  order: 2;
+  font-family: var(--pixel);
+  font-size: 17px;
+  text-align: center;
+}
+
+.lg-step button:last-child {
+  order: 1;
+}
+
+.lg-undo {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--note-bg);
+  color: var(--note-ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.lg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.lg-reset {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* table */
+.lg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.lg-legend li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+  vertical-align: -1px;
+  background: var(--z);
+}
+
+.lg-legend .r16,
+.lg-table .z-r16 {
+  --z: var(--emerald-600);
+}
+
+.lg-legend .po,
+.lg-table .z-po {
+  --z: var(--gold);
+}
+
+.lg-legend .out,
+.lg-table .z-out {
+  --z: #9aa8a2;
+}
+
+.lg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-table th {
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-soft);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.lg-table td {
+  padding: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  background: var(--surface);
+}
+
+.lg-table tr.cut td {
+  border-bottom: 2px solid var(--z);
+}
+
+.lg-table tbody tr {
+  position: relative;
+}
+
+.lg-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--gold) 10%, var(--surface));
+}
+
+.lg-table tr.moved td {
+  background: color-mix(in srgb, var(--gold) 14%, var(--surface));
+}
+
+.lg-table .c-pos {
+  width: 62px;
+  padding-left: 14px;
+  box-shadow: inset 4px 0 0 var(--z);
+  white-space: nowrap;
+}
+
+.lg-table th.c-pos {
+  box-shadow: none;
+}
+
+.lg-pos {
+  display: inline-block;
+  width: 20px;
+  font-weight: 700;
+}
+
+.lg-move {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.lg-move.up {
+  color: var(--emerald-600);
+}
+
+.lg-move.down {
+  color: #c0503a;
+}
+
+.lg-club {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.lg-club-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lg-club-code {
+  display: none;
+}
+
+.lg-table .c-num {
+  width: 36px;
+  text-align: right;
+}
+
+.lg-table .c-pts {
+  font-weight: 800;
+  color: var(--heading);
+}
+
+.lg-table .c-form {
+  width: 76px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.lg-form {
+  display: flex;
+  gap: 3px;
+}
+
+.lg-form i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.lg-form .f-W {
+  background: var(--emerald-600);
+}
+
+.lg-form .f-D {
+  background: #b8c4bf;
+}
+
+.lg-form .f-L {
+  background: #c0503a;
+}
+
+.lg-rules {
+  padding: 14px 18px 18px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.lg-rules summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.lg-rules ol {
+  margin: 10px 0;
+  padding-left: 22px;
+}
+
+.lg-rules p {
+  margin: 0;
+}
+
+.lg-end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 40px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.lg-end p {
+  margin: 0;
+}
+
+.lg-end .lg-back {
+  color: var(--link);
+}
+
+:root[data-theme="dark"] .lg-day.on {
+  background: var(--emerald-800);
+  border-color: var(--gold);
+}
+
+:root[data-theme="dark"] .lg-crest {
+  filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.6));
+}
+
+:root[data-theme="dark"] .lg-step {
+  background: #020d09;
+}
+
+@media (max-width: 1000px) {
+  .lg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lg-fixtures {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .lg-table .c-wdl,
+  .lg-table .c-form {
+    display: none;
+  }
+
+  .lg-club-name {
+    display: none;
+  }
+
+  .lg-club-code {
+    display: inline;
+  }
+
+  .lg-team {
+    font-size: 14px;
+  }
+
+  .lg-team .lg-name {
+    display: none;
+  }
+
+  .lg-team .lg-code {
+    display: inline;
+  }
+
+  .lg-match {
+    padding: 6px 8px;
+    gap: 4px 6px;
+  }
+
+  .lg-days {
+    grid-template-columns: repeat(8, 64px);
+  }
+}

@@ -130,7 +130,10 @@ export const projects: Project[] = [
       "Integrated the Java code, seeded with the real 2025/26 league phase: 36 clubs and 144 fixtures.",
     ],
     stack: ["Java", "JavaFX", "MySQL", "Maven", "XAMPP"],
-    links: [{ label: "View the code", href: "https://github.com/PS128bit/ApexUCL" }],
+    links: [
+      { label: "Play the live demo", href: "/apexucl" },
+      { label: "View the code", href: "https://github.com/PS128bit/ApexUCL" },
+    ],
     featured: true,
   },
   {

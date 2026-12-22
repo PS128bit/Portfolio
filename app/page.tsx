@@ -176,7 +176,7 @@ function CaseStudy({ p, flip, lead }: { p: Project; flip: boolean; lead: boolean
         {p.links.length > 0 ? (
           <p className="case-links">
             {p.links.map((l, i) => (
-              <a key={l.href} className={`btn ${i === 0 ? "btn-emerald" : "btn-line"}`} href={l.href} target="_blank" rel="noreferrer">
+              <a key={l.href} className={`btn ${i === 0 ? "btn-emerald" : "btn-line"}`} href={l.href} {...(l.href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>
                 {l.label}
               </a>
             ))}
