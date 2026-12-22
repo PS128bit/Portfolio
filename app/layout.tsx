@@ -18,10 +18,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Turns on scroll animations only when JavaScript runs, so the page still shows without it */}
-        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('ma-seen'))d.classList.add('seen')}catch(e){}" }} />
+        {/* Runs before the page paints: turns on scroll animations, skips the intro on repeat visits and sets the light or dark theme.
+            These change the <html> tag before React loads, hence suppressHydrationWarning above. */}
+        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('ma-seen'))d.classList.add('seen');var t=localStorage.getItem('ma-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t}catch(e){}" }} />
       </head>
       <body>{children}</body>
     </html>

@@ -9,6 +9,7 @@ import PlayerCard from "./components/PlayerCard";
 import LedBoard from "./components/LedBoard";
 import MatchFooter from "./components/MatchFooter";
 import PixelEdge from "./components/PixelEdge";
+import HScroll from "./components/HScroll";
 
 const MONTHS = ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DOMAIN_START = 3; // March 2026
@@ -360,28 +361,36 @@ export default function Home() {
       <Ticker />
       <main>
         <About />
-        <PixelEdge from="#ffffff" to="#0a3a2b" seed={2} />
+        <PixelEdge from="var(--surface)" to="var(--emerald-900)" seed={2} />
         <HowIWork />
-        <PixelEdge from="#0a3a2b" to="#f1f7f3" seed={3} />
+        <PixelEdge from="var(--emerald-900)" to="var(--surface-alt)" seed={3} />
         <SquadSection />
         <Services />
-        <section id="work" className="band band-mint" aria-label="Selected work">
-          <div className="wrap">
-            <Reveal className="section-head">
-              <h2>Selected work</h2>
-              <p className="section-sub">Five projects from this year, from a data story to a client website.</p>
-            </Reveal>
-            <div className="cases">
-              {featured.map((p, i) => (
-                <CaseStudy key={p.id} p={p} flip={i % 2 === 1} lead={i === 0} />
-              ))}
-            </div>
-          </div>
+        <section id="work" className="band band-mint band-work" aria-label="Selected work">
+          <HScroll
+            head={
+              <div className="section-head">
+                <h2>Selected work</h2>
+                <p className="section-sub">Five projects from this year, from a data story to a client website.</p>
+              </div>
+            }
+          >
+            {[
+              ...featured.map((p, i) => <CaseStudy key={p.id} p={p} flip={false} lead={i === 0} />),
+              <article key="more" className="case case-more">
+                <p className="case-more-big">More on GitHub</p>
+                <p className="case-more-text">Coursework, experiments and the code behind everything here.</p>
+                <a className="btn btn-gold" href={contact.github} target="_blank" rel="noreferrer">
+                  Open my GitHub
+                </a>
+              </article>,
+            ]}
+          </HScroll>
         </section>
         <Record />
         <Contact />
       </main>
-      <PixelEdge from="#f1f7f3" to="#04150f" seed={5} />
+      <PixelEdge from="var(--surface-alt)" to="#04150f" seed={5} />
       <footer className="foot">
         <MatchFooter message={`Muhammad Anas   •   ${contact.email}   •   Open to remote work`} />
         <div className="foot-bar">

@@ -20,10 +20,10 @@ export default function PixelEdge({ from, to, flip = false, seed = 1 }: { from: 
       viewBox={`0 0 ${cols} ${rows}`}
       preserveAspectRatio="none"
       aria-hidden="true"
-      style={{ background: to, transform: flip ? "scaleY(-1)" : undefined }}
+      style={{ background: to, transform: flip ? "scaleY(-1)" : undefined, fill: from }}
     >
       {cells.map((c) => (
-        <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width="1.02" height="1.02" fill={from} />
+        <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width="1.02" height="1.02" />
       ))}
     </svg>
   );

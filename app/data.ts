@@ -89,7 +89,7 @@ export const projects: Project[] = [
       "Added real-time chat, voice and video calls through Agora, and a marketplace.",
       "Moved the backend from Firebase to PHP web services and MySQL, with an SQLite cache and offline sync on the phone.",
     ],
-    stack: ["Kotlin", "Volley", "PHP", "MySQL", "SQLite", "FCM", "Agora RTC"],
+    stack: ["Kotlin", "Volley", "PHP", "MySQL", "SQLite", "Firebase", "FCM", "Agora RTC", "XAMPP"],
     links: [{ label: "View the code", href: "https://github.com/PS128bit/Kinnect_MobileApplication" }],
     featured: true,
   },
@@ -109,7 +109,7 @@ export const projects: Project[] = [
       "Built all the player screens, including sign-up and login, then rebuilt the owner screens.",
       "Built the backend: a MySQL server with local SQLite storage, so listings work offline and sync once the phone is back online.",
     ],
-    stack: ["Kotlin", "XML layouts", "MySQL", "SQLite"],
+    stack: ["Kotlin", "XML layouts", "MySQL", "SQLite", "XAMPP"],
     links: [{ label: "View the code", href: "https://github.com/PS128bit/Meydan" }],
     featured: true,
   },
@@ -129,7 +129,7 @@ export const projects: Project[] = [
       "Wrote all 12 system sequence diagrams and the sequence diagrams for every use case.",
       "Integrated the Java code, seeded with the real 2025/26 league phase: 36 clubs and 144 fixtures.",
     ],
-    stack: ["Java", "JavaFX", "MySQL", "Maven"],
+    stack: ["Java", "JavaFX", "MySQL", "Maven", "XAMPP"],
     links: [{ label: "View the code", href: "https://github.com/PS128bit/ApexUCL" }],
     featured: true,
   },
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     when: "May 2026",
     summary: "",
     did: [],
-    stack: [],
+    stack: ["JavaScript", "HTML", "CSS", "Vercel"],
     links: [{ label: "Open the live site", href: "https://lms-nu-sandy.vercel.app" }],
     featured: false,
   },
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     when: "Mar 2026",
     summary: "",
     did: [],
-    stack: [],
+    stack: ["JavaScript", "HTML", "CSS", "Canvas"],
     links: [{ label: "View the code", href: "https://github.com/PS128bit/2D-Cricket-Web-Application" }],
     featured: false,
   },
@@ -260,13 +260,16 @@ export const record: { group: string; items: { title: string; where: string; whe
   },
 ];
 
-// The starting XI on the pitch. Positions are just a layout; the number on each shirt is
-// counted automatically from the projects above (how many featured projects used it).
-export const formation: { line: "gk" | "def" | "mid" | "fwd"; tools: string[] }[] = [
-  { line: "fwd", tools: ["D3", "Next.js", "Figma"] },
-  { line: "mid", tools: ["pandas", "scikit-learn", "Kotlin"] },
-  { line: "def", tools: ["Python", "MySQL", "SQLite", "PHP"] },
-  { line: "gk", tools: ["Git"] },
+// Other builds on GitHub and from coursework. They don't get case studies, but they count
+// toward the starting XI: the eleven tools used in the most builds start on the pitch.
+export const otherBuilds: { name: string; stack: string[] }[] = [
+  { name: "TradeCastFX", stack: ["Java", "JavaFX"] },
+  { name: "Next.js sign-up and login", stack: ["Next.js", "MongoDB", "JavaScript"] },
+  { name: "Property dealer CRM", stack: ["TypeScript"] },
+  { name: "Owner and employee dashboard", stack: ["JavaScript"] },
+  { name: "MyWebApiEx", stack: ["Kotlin", "Volley", "PHP", "MySQL", "XAMPP"] },
+  { name: "MySqliteEx", stack: ["Kotlin", "SQLite"] },
+  { name: "Art Gallery", stack: ["HTML"] },
 ];
 
 export const githubUser = "PS128bit";
