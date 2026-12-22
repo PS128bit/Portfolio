@@ -1,7 +1,14 @@
-import { areas, contact, projects, skills, type Area, type Project } from "./data";
+import { about, areas, contact, githubUser, principles, projects, record, services, skills, type Area, type Project } from "./data";
 import Reveal from "./components/Reveal";
 import Nav from "./components/Nav";
 import Art from "./components/Art";
+import Loader from "./components/Loader";
+import Squad from "./components/Squad";
+import PixelBall from "./components/PixelBall";
+import PlayerCard from "./components/PlayerCard";
+import LedBoard from "./components/LedBoard";
+import MatchFooter from "./components/MatchFooter";
+import PixelEdge from "./components/PixelEdge";
 
 const MONTHS = ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DOMAIN_START = 3; // March 2026
@@ -30,19 +37,26 @@ function Hero() {
       </svg>
 
       <div className="hero-inner">
-        <p className="hero-kicker">Designer and frontend engineer in Islamabad</p>
-        <h1>
-          <span className="mask"><span>Muhammad</span></span>
-          <span className="mask"><span>Anas</span></span>
-        </h1>
-        <p className="hero-lede">
-          I design and build websites and Android apps, and I turn data into stories people can
-          follow. Computer science at FAST National University, graduating December 2027. Open to
-          remote work.
-        </p>
-        <div className="hero-actions">
-          <a className="btn btn-gold" href="#work">See my work</a>
-          <a className="btn btn-ghost" href={`mailto:${contact.email}`}>Email me</a>
+        <div className="hero-copy">
+          <p className="hero-kicker">Designer and frontend engineer, Islamabad</p>
+          <h1>
+            <span className="mask"><span>Muhammad</span></span>
+            <span className="mask"><span>Anas</span></span>
+          </h1>
+          <p className="hero-tag">I design it, build it, and make the numbers tell a story.</p>
+          <p className="hero-lede">
+            Websites, Android apps and data stories. Computer science at FAST National University,
+            graduating December 2027. Open to remote work.
+          </p>
+          <div className="hero-actions">
+            <a className="btn btn-gold" href="#work">See my work</a>
+            <a className="btn btn-ghost" href={`mailto:${contact.email}`}>Email me</a>
+          </div>
+        </div>
+        <div className="hero-ball">
+          <div className="orbit" aria-hidden="true" />
+          <PixelBall />
+          <p className="hero-ball-cap">Spinning since 2023</p>
         </div>
       </div>
     </header>
@@ -50,61 +64,44 @@ function Hero() {
 }
 
 function Ticker() {
-  const items = skills.flatMap((g) => g.items);
-  const row = (
-    <ul>
-      {items.map((s) => (
-        <li key={s}>{s}</li>
-      ))}
-    </ul>
-  );
-  return (
-    <div className="ticker" aria-label="Tools I use">
-      <div className="ticker-track">
-        {row}
-        <div aria-hidden="true">{row}</div>
-      </div>
-    </div>
-  );
+  const items = ["Now showing: Beyond the Scoreline", "Open to remote work", ...skills.flatMap((g) => g.items).slice(0, 18)];
+  return <LedBoard items={items} />;
 }
 
-function Timeline() {
+function Season() {
   const used = Array.from(new Set(projects.map((p) => p.area))) as Area[];
   const rows = [...projects].sort((a, b) => b.start - a.start);
   return (
-    <section id="timeline" className="band band-white">
-      <div className="wrap">
-        <Reveal className="section-head">
-          <h2>What I built in 2026</h2>
-          <ul className="legend">
-            {used.map((a) => (
-              <li key={a}>
-                <span className="swatch" style={{ background: areas[a].color }} aria-hidden="true" />
-                {areas[a].label}
-              </li>
+    <div className="season">
+      <Reveal className="sub-head">
+        <h3>This season</h3>
+        <ul className="legend">
+          {used.map((a) => (
+            <li key={a}>
+              <span className="swatch" style={{ background: areas[a].color }} aria-hidden="true" />
+              {areas[a].label}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+      <Reveal className="plot">
+        <div className="axis" aria-hidden="true">
+          <span />
+          <div className="axis-track">
+            {MONTHS.map((m, i) => (
+              <span key={m} className="tick" style={{ left: `${i * 10}%` }}>
+                {m}
+              </span>
             ))}
-          </ul>
-        </Reveal>
-
-        <Reveal className="plot">
-          <div className="axis" aria-hidden="true">
-            <span />
-            <div className="axis-track">
-              {MONTHS.map((m, i) => (
-                <span key={m} className="tick" style={{ left: `${i * 10}%` }}>
-                  {m}
-                </span>
-              ))}
-            </div>
           </div>
-          <ol className="rows">
-            {rows.map((p, i) => (
-              <TimelineRow key={p.id} p={p} i={i} />
-            ))}
-          </ol>
-        </Reveal>
-      </div>
-    </section>
+        </div>
+        <ol className="rows">
+          {rows.map((p, i) => (
+            <TimelineRow key={p.id} p={p} i={i} />
+          ))}
+        </ol>
+      </Reveal>
+    </div>
   );
 }
 
@@ -191,25 +188,136 @@ function CaseStudy({ p, flip, lead }: { p: Project; flip: boolean; lead: boolean
   );
 }
 
-function Skills() {
+function About() {
   return (
-    <section id="skills" className="band band-emerald">
+    <section id="about" className="band band-white">
+      <div className="wrap about">
+        <Reveal className="about-text">
+          <h2 className="about-title">About</h2>
+          <p className="about-lead">{about.intro}</p>
+          <p className="about-more">{about.more}</p>
+        </Reveal>
+        <Reveal className="about-card-wrap">
+          <PlayerCard />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function HowIWork() {
+  return (
+    <section id="how" className="band band-emerald">
       <div className="wrap">
         <Reveal className="section-head">
-          <h2>What I work with</h2>
+          <h2>How I work</h2>
+          <p className="section-sub section-sub-light">The rules I play by on every project.</p>
         </Reveal>
-        <div className="skill-grid">
-          {skills.map((g, i) => (
-            <Reveal key={g.group} className="skill" style={{ transitionDelay: `${i * 0.08}s` }}>
-              <h3>{g.group}</h3>
+        <ol className="principles">
+          {principles.map((p, i) => (
+            <Reveal as="li" key={p.title} className="principle" style={{ transitionDelay: `${i * 0.08}s` }}>
+              <span className="principle-no" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function SquadSection() {
+  return (
+    <section id="squad" className="band band-mint">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <h2>The squad</h2>
+          <p className="section-sub">The tools I reach for, lined up as a starting eleven.</p>
+        </Reveal>
+        <Reveal>
+          <Squad />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section id="services" className="band band-white">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <h2>What I can do for you</h2>
+          <p className="section-sub">Send me what you need, your deadline and anything you already have. I&apos;ll reply with a plan and a quote.</p>
+        </Reveal>
+        <div className="services">
+          {services.map((s, i) => (
+            <Reveal key={s.title} className="service" style={{ transitionDelay: `${i * 0.08}s` }}>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
               <ul>
-                {g.items.map((s) => (
-                  <li key={s}>{s}</li>
+                {s.includes.map((x) => (
+                  <li key={x}>{x}</li>
                 ))}
               </ul>
             </Reveal>
           ))}
         </div>
+        <Reveal className="services-cta">
+          <a className="btn btn-gold" href={`mailto:${contact.email}?subject=Project%20enquiry`}>
+            Email me for a quote
+          </a>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Record() {
+  return (
+    <section id="record" className="band band-white">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <h2>Record</h2>
+        </Reveal>
+        <div className="record">
+          {record.map((g) => (
+            <Reveal key={g.group} className="record-group">
+              <h3>{g.group}</h3>
+              <ul>
+                {g.items.map((it) => (
+                  <li key={it.title}>
+                    <p className="record-when">{it.when}</p>
+                    <p className="record-title">{it.title}</p>
+                    <p className="record-where">{it.where}</p>
+                    {it.note && <p className="record-note">{it.note}</p>}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+        <Season />
+        <Reveal className="training">
+          <div className="sub-head">
+            <h3>Training log</h3>
+            <a className="training-link" href={`https://github.com/${githubUser}`} target="_blank" rel="noreferrer">
+              See it on GitHub
+            </a>
+          </div>
+          <div className="training-chart">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`https://ghchart.rshah.org/137a56/${githubUser}`}
+              alt={`GitHub contributions for ${githubUser} over the last year`}
+              loading="lazy"
+            />
+          </div>
+          <p className="training-note">Every square is a day of commits on GitHub. Darker green means more.</p>
+        </Reveal>
       </div>
     </section>
   );
@@ -217,7 +325,7 @@ function Skills() {
 
 function Contact() {
   return (
-    <section id="contact" className="band band-white">
+    <section id="contact" className="band band-mint">
       <div className="wrap">
         <Reveal className="contact">
           <h2>Have a project, or a role to fill?</h2>
@@ -243,6 +351,7 @@ export default function Home() {
   const featured = projects.filter((p) => p.featured);
   return (
     <>
+      <Loader />
       <a className="skip" href="#work">
         Skip to projects
       </a>
@@ -250,6 +359,12 @@ export default function Home() {
       <Hero />
       <Ticker />
       <main>
+        <About />
+        <PixelEdge from="#ffffff" to="#0a3a2b" seed={2} />
+        <HowIWork />
+        <PixelEdge from="#0a3a2b" to="#f1f7f3" seed={3} />
+        <SquadSection />
+        <Services />
         <section id="work" className="band band-mint" aria-label="Selected work">
           <div className="wrap">
             <Reveal className="section-head">
@@ -263,14 +378,17 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <Timeline />
-        <Skills />
+        <Record />
         <Contact />
       </main>
+      <PixelEdge from="#f1f7f3" to="#04150f" seed={5} />
       <footer className="foot">
-        <div className="wrap">
-          <span>Designed and built by Muhammad Anas, 2026.</span>
-          <a href="#top">Back to top</a>
+        <MatchFooter message={`Muhammad Anas   •   ${contact.email}   •   Open to remote work`} />
+        <div className="foot-bar">
+          <div className="wrap">
+            <span>Designed and built by Muhammad Anas, 2026. Full time is not yet.</span>
+            <a href="#top">Back to kick-off</a>
+          </div>
         </div>
       </footer>
     </>

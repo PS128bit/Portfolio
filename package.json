@@ -8,6 +8,9 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/big-shoulders-display": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/silkscreen": "^5.3.1",
     "next": "^15.5.31",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

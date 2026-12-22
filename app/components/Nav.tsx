@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 
 const LINKS = [
+  { href: "#about", label: "About" },
+  { href: "#how", label: "How I work" },
+  { href: "#squad", label: "Squad" },
+  { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
-  { href: "#timeline", label: "Timeline" },
-  { href: "#skills", label: "Skills" },
+  { href: "#record", label: "Record" },
   { href: "#contact", label: "Contact" },
 ];
 

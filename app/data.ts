@@ -169,6 +169,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Frontend", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"] },
   { group: "Mobile and backend", items: ["Kotlin", "Android Studio", "Firebase", "PHP", "MySQL", "MongoDB", "SQLite"] },
   { group: "Networking", items: ["VLSM", "OSPF, EIGRP, RIP", "Route redistribution", "ACLs", "NAT"] },
+  { group: "Tools", items: ["Git", "GitHub", "Vercel", "Android Studio", "Postman", "XAMPP"] },
 ];
 
 export const contact = {
@@ -176,3 +177,96 @@ export const contact = {
   github: "https://github.com/PS128bit",
   linkedin: "https://www.linkedin.com/in/muhammad-anas-377653353/",
 };
+
+// ---------- About, ways of working, services, record ----------
+
+export const about = {
+  // Edit freely: this is your voice.
+  intro:
+    "I'm Muhammad Anas, a computer science student at FAST National University in Islamabad. I design and build websites and Android apps, and I'm moving into data visualization and data engineering.",
+  more:
+    "I like work you can open and use, not just read about, so whatever I can put online goes online. When I'm not building, I'm playing football or cricket.",
+};
+
+// TODO: these are drafts. Rewrite them in your own words, or delete any that don't fit.
+export const principles: { title: string; text: string }[] = [
+  {
+    title: "Design before code",
+    text: "I sketch the screens first, so we agree on what we're building before a line of code is written.",
+  },
+  {
+    title: "Honest numbers",
+    text: "A chart should show what the data says, with its source, not what looks impressive.",
+  },
+  {
+    title: "Ship it live",
+    text: "A link you can open beats a screenshot. I deploy early and keep projects online.",
+  },
+  {
+    title: "Works on every screen",
+    text: "Phones first, then laptops. Every page is checked at both sizes before it goes out.",
+  },
+];
+
+export const services: { title: string; text: string; includes: string[] }[] = [
+  {
+    title: "Websites",
+    text: "Fast, responsive sites for businesses and people, designed and built end to end.",
+    includes: ["Design in Figma", "Next.js build", "Deployed on Vercel"],
+  },
+  {
+    title: "Data dashboards and stories",
+    text: "Turn a spreadsheet or dataset into charts people can explore and understand.",
+    includes: ["Cleaning in Python", "Interactive D3 charts", "Scroll stories"],
+  },
+  {
+    title: "Android apps",
+    text: "Native Kotlin apps with a backend, offline storage and sync.",
+    includes: ["Kotlin and XML layouts", "PHP and MySQL APIs", "Firebase"],
+  },
+  {
+    title: "UI/UX design",
+    text: "Screens, flows and clickable prototypes, tested with real users.",
+    includes: ["Wireframes", "Prototypes", "Usability testing"],
+  },
+];
+
+export const record: { group: string; items: { title: string; where: string; when: string; note?: string }[] }[] = [
+  {
+    group: "Education",
+    items: [
+      {
+        title: "BS Computer Science",
+        where: "FAST National University (NUCES), Islamabad",
+        when: "2023 – Dec 2027",
+      },
+    ],
+  },
+  {
+    group: "Experience",
+    items: [
+      {
+        title: "Freelance UI/UX designer and web developer",
+        where: "Tabish Dental Clinic website, for the clinic's owner",
+        when: "Dec 2026",
+      },
+      {
+        title: "User Research Lead",
+        where: "Aurus Chain, Applied HCI team project",
+        when: "2026",
+        note: "Ran the card sort and accessibility testing, and merged four evaluators' findings into 24 issues.",
+      },
+    ],
+  },
+];
+
+// The starting XI on the pitch. Positions are just a layout; the number on each shirt is
+// counted automatically from the projects above (how many featured projects used it).
+export const formation: { line: "gk" | "def" | "mid" | "fwd"; tools: string[] }[] = [
+  { line: "fwd", tools: ["D3", "Next.js", "Figma"] },
+  { line: "mid", tools: ["pandas", "scikit-learn", "Kotlin"] },
+  { line: "def", tools: ["Python", "MySQL", "SQLite", "PHP"] },
+  { line: "gk", tools: ["Git"] },
+];
+
+export const githubUser = "PS128bit";
