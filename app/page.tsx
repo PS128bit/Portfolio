@@ -3,6 +3,7 @@ import Reveal from "./components/Reveal";
 import Nav from "./components/Nav";
 import Art from "./components/Art";
 import Loader from "./components/Loader";
+import DemoLauncher from "./components/DemoLauncher";
 import Squad from "./components/Squad";
 import PixelBall from "./components/PixelBall";
 import PlayerCard from "./components/PlayerCard";
@@ -175,11 +176,15 @@ function CaseStudy({ p, flip, lead }: { p: Project; flip: boolean; lead: boolean
         )}
         {p.links.length > 0 ? (
           <p className="case-links">
-            {p.links.map((l, i) => (
-              <a key={l.href} className={`btn ${i === 0 ? "btn-emerald" : "btn-line"}`} href={l.href} {...(l.href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>
-                {l.label}
-              </a>
-            ))}
+            {p.links.map((l, i) =>
+              l.href === "/apexucl" ? (
+                <DemoLauncher key={l.href} href={l.href} label={l.label} className={`btn ${i === 0 ? "btn-emerald" : "btn-line"}`} />
+              ) : (
+                <a key={l.href} className={`btn ${i === 0 ? "btn-emerald" : "btn-line"}`} href={l.href} target="_blank" rel="noreferrer">
+                  {l.label}
+                </a>
+              ),
+            )}
           </p>
         ) : (
           <p className="case-note">The live site and full case study are on the way.</p>

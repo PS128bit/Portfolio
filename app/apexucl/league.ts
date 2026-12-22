@@ -1,9 +1,11 @@
 // Real 2025/26 UEFA Champions League league phase, exported from the ApexUCL desktop app's seed data
-// (src/main/resources/data: clubs_2025_26.csv, club_colours.csv, fixtures_2025_26.csv).
+// (src/main/resources/data: clubs_2025_26.csv, club_colours.csv, associations.csv, fixtures_2025_26.csv).
 
-export type Club = { code: string; name: string; assoc: string; coef: number; c1: string; c2: string };
+export type Club = { code: string; name: string; assoc: string; coef: number; holder: boolean; c1: string; c2: string };
 /** matchday, date, kick-off (CET), home, away, home goals, away goals */
 export type Fixture = [number, string, string, string, string, number, number];
+
+export const associations: Record<string, string> = {"AZE": "Azerbaijan", "BEL": "Belgium", "CYP": "Cyprus", "CZE": "Czechia", "DEN": "Denmark", "ENG": "England", "ESP": "Spain", "FRA": "France", "GER": "Germany", "GRE": "Greece", "ITA": "Italy", "KAZ": "Kazakhstan", "NED": "Netherlands", "NOR": "Norway", "POR": "Portugal", "TUR": "Türkiye"};
 
 export const clubs: Club[] = [
  {
@@ -11,6 +13,7 @@ export const clubs: Club[] = [
   "name": "Paris Saint-Germain",
   "assoc": "FRA",
   "coef": 118.5,
+  "holder": true,
   "c1": "#004170",
   "c2": "#DA291C"
  },
@@ -19,6 +22,7 @@ export const clubs: Club[] = [
   "name": "Real Madrid",
   "assoc": "ESP",
   "coef": 143.5,
+  "holder": false,
   "c1": "#F4F4F4",
   "c2": "#FEBE10"
  },
@@ -27,6 +31,7 @@ export const clubs: Club[] = [
   "name": "Manchester City",
   "assoc": "ENG",
   "coef": 137.75,
+  "holder": false,
   "c1": "#6CABDD",
   "c2": "#1C2C5B"
  },
@@ -35,6 +40,7 @@ export const clubs: Club[] = [
   "name": "Bayern Munich",
   "assoc": "GER",
   "coef": 135.25,
+  "holder": false,
   "c1": "#DC052D",
   "c2": "#0066B2"
  },
@@ -43,6 +49,7 @@ export const clubs: Club[] = [
   "name": "Liverpool",
   "assoc": "ENG",
   "coef": 125.5,
+  "holder": false,
   "c1": "#C8102E",
   "c2": "#00B2A9"
  },
@@ -51,6 +58,7 @@ export const clubs: Club[] = [
   "name": "Inter Milan",
   "assoc": "ITA",
   "coef": 116.25,
+  "holder": false,
   "c1": "#0068A8",
   "c2": "#111111"
  },
@@ -59,6 +67,7 @@ export const clubs: Club[] = [
   "name": "Chelsea",
   "assoc": "ENG",
   "coef": 109.0,
+  "holder": false,
   "c1": "#034694",
   "c2": "#DBA111"
  },
@@ -67,6 +76,7 @@ export const clubs: Club[] = [
   "name": "Borussia Dortmund",
   "assoc": "GER",
   "coef": 106.75,
+  "holder": false,
   "c1": "#FDE100",
   "c2": "#111111"
  },
@@ -75,6 +85,7 @@ export const clubs: Club[] = [
   "name": "Barcelona",
   "assoc": "ESP",
   "coef": 103.25,
+  "holder": false,
   "c1": "#A50044",
   "c2": "#004D98"
  },
@@ -83,6 +94,7 @@ export const clubs: Club[] = [
   "name": "Arsenal",
   "assoc": "ENG",
   "coef": 98.0,
+  "holder": false,
   "c1": "#EF0107",
   "c2": "#9C824A"
  },
@@ -91,6 +103,7 @@ export const clubs: Club[] = [
   "name": "Bayer Leverkusen",
   "assoc": "GER",
   "coef": 95.25,
+  "holder": false,
   "c1": "#E32221",
   "c2": "#111111"
  },
@@ -99,6 +112,7 @@ export const clubs: Club[] = [
   "name": "Atlético Madrid",
   "assoc": "ESP",
   "coef": 93.5,
+  "holder": false,
   "c1": "#CB3524",
   "c2": "#272E61"
  },
@@ -107,6 +121,7 @@ export const clubs: Club[] = [
   "name": "Benfica",
   "assoc": "POR",
   "coef": 87.75,
+  "holder": false,
   "c1": "#E83030",
   "c2": "#FFFFFF"
  },
@@ -115,6 +130,7 @@ export const clubs: Club[] = [
   "name": "Atalanta",
   "assoc": "ITA",
   "coef": 82.0,
+  "holder": false,
   "c1": "#1E71B8",
   "c2": "#111111"
  },
@@ -123,6 +139,7 @@ export const clubs: Club[] = [
   "name": "Villarreal",
   "assoc": "ESP",
   "coef": 82.0,
+  "holder": false,
   "c1": "#FFE667",
   "c2": "#005187"
  },
@@ -131,6 +148,7 @@ export const clubs: Club[] = [
   "name": "Juventus",
   "assoc": "ITA",
   "coef": 74.25,
+  "holder": false,
   "c1": "#111111",
   "c2": "#FFFFFF"
  },
@@ -139,6 +157,7 @@ export const clubs: Club[] = [
   "name": "Eintracht Frankfurt",
   "assoc": "GER",
   "coef": 74.0,
+  "holder": false,
   "c1": "#E1000F",
   "c2": "#111111"
  },
@@ -147,6 +166,7 @@ export const clubs: Club[] = [
   "name": "Club Brugge",
   "assoc": "BEL",
   "coef": 71.75,
+  "holder": false,
   "c1": "#0067CE",
   "c2": "#111111"
  },
@@ -155,6 +175,7 @@ export const clubs: Club[] = [
   "name": "Tottenham Hotspur",
   "assoc": "ENG",
   "coef": 70.25,
+  "holder": false,
   "c1": "#132257",
   "c2": "#FFFFFF"
  },
@@ -163,6 +184,7 @@ export const clubs: Club[] = [
   "name": "PSV Eindhoven",
   "assoc": "NED",
   "coef": 69.25,
+  "holder": false,
   "c1": "#ED1C24",
   "c2": "#FFFFFF"
  },
@@ -171,6 +193,7 @@ export const clubs: Club[] = [
   "name": "Ajax",
   "assoc": "NED",
   "coef": 67.25,
+  "holder": false,
   "c1": "#D2122E",
   "c2": "#FFFFFF"
  },
@@ -179,6 +202,7 @@ export const clubs: Club[] = [
   "name": "Napoli",
   "assoc": "ITA",
   "coef": 61.0,
+  "holder": false,
   "c1": "#12A0D7",
   "c2": "#003C82"
  },
@@ -187,6 +211,7 @@ export const clubs: Club[] = [
   "name": "Sporting CP",
   "assoc": "POR",
   "coef": 59.0,
+  "holder": false,
   "c1": "#008057",
   "c2": "#FFFFFF"
  },
@@ -195,6 +220,7 @@ export const clubs: Club[] = [
   "name": "Olympiacos",
   "assoc": "GRE",
   "coef": 56.5,
+  "holder": false,
   "c1": "#ED1C24",
   "c2": "#FFFFFF"
  },
@@ -203,6 +229,7 @@ export const clubs: Club[] = [
   "name": "Slavia Prague",
   "assoc": "CZE",
   "coef": 51.0,
+  "holder": false,
   "c1": "#E30613",
   "c2": "#FFFFFF"
  },
@@ -211,6 +238,7 @@ export const clubs: Club[] = [
   "name": "Bodø/Glimt",
   "assoc": "NOR",
   "coef": 49.0,
+  "holder": false,
   "c1": "#FFD700",
   "c2": "#111111"
  },
@@ -219,6 +247,7 @@ export const clubs: Club[] = [
   "name": "Marseille",
   "assoc": "FRA",
   "coef": 48.0,
+  "holder": false,
   "c1": "#2FAEE0",
   "c2": "#FFFFFF"
  },
@@ -227,6 +256,7 @@ export const clubs: Club[] = [
   "name": "Copenhagen",
   "assoc": "DEN",
   "coef": 44.875,
+  "holder": false,
   "c1": "#0E2F59",
   "c2": "#FFFFFF"
  },
@@ -235,6 +265,7 @@ export const clubs: Club[] = [
   "name": "Monaco",
   "assoc": "FRA",
   "coef": 41.0,
+  "holder": false,
   "c1": "#E7202C",
   "c2": "#FFFFFF"
  },
@@ -243,6 +274,7 @@ export const clubs: Club[] = [
   "name": "Galatasaray",
   "assoc": "TUR",
   "coef": 38.25,
+  "holder": false,
   "c1": "#A90432",
   "c2": "#FDB912"
  },
@@ -251,6 +283,7 @@ export const clubs: Club[] = [
   "name": "Union Saint-Gilloise",
   "assoc": "BEL",
   "coef": 36.0,
+  "holder": false,
   "c1": "#FFD200",
   "c2": "#00318C"
  },
@@ -259,6 +292,7 @@ export const clubs: Club[] = [
   "name": "Qarabağ",
   "assoc": "AZE",
   "coef": 32.0,
+  "holder": false,
   "c1": "#1A1A1A",
   "c2": "#FFFFFF"
  },
@@ -267,6 +301,7 @@ export const clubs: Club[] = [
   "name": "Athletic Bilbao",
   "assoc": "ESP",
   "coef": 26.75,
+  "holder": false,
   "c1": "#EE2523",
   "c2": "#FFFFFF"
  },
@@ -275,6 +310,7 @@ export const clubs: Club[] = [
   "name": "Newcastle United",
   "assoc": "ENG",
   "coef": 23.039,
+  "holder": false,
   "c1": "#241F20",
   "c2": "#FFFFFF"
  },
@@ -283,6 +319,7 @@ export const clubs: Club[] = [
   "name": "Pafos",
   "assoc": "CYP",
   "coef": 11.125,
+  "holder": false,
   "c1": "#1D4E9B",
   "c2": "#FFFFFF"
  },
@@ -291,6 +328,7 @@ export const clubs: Club[] = [
   "name": "Kairat",
   "assoc": "KAZ",
   "coef": 5.5,
+  "holder": false,
   "c1": "#FFD400",
   "c2": "#111111"
  }
