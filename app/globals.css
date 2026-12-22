@@ -1810,6 +1810,17 @@ h3 {
   transform: translateZ(30px);
 }
 
+.pc-photo {
+  display: block;
+  width: 58%;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 4px #fff6d6, 0 0 0 7px var(--emerald-900), 0 18px 30px -12px rgba(6, 38, 28, 0.7);
+  transform: translateZ(30px);
+}
+
 .pc-name {
   display: flex;
   flex-direction: column;

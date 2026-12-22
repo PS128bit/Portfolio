@@ -29,11 +29,12 @@ export default function PlayerCard() {
     <div className="card-stage" onPointerMove={onMove} onPointerLeave={onLeave}>
       <div ref={ref} className="player-card">
         <div className="pc-top">
-          <span className="pc-number">727</span>
+          <span className="pc-number">3</span>
           <span className="pc-pos">Designer and frontend</span>
         </div>
-        <div className="pc-art" aria-hidden="true">
-          <span>MA</span>
+        <div className="pc-art">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="pc-photo" src="/anas.jpg" alt="Muhammad Anas" width={480} height={480} />
         </div>
         <div className="pc-name">
           <span className="pc-first">Muhammad</span>
