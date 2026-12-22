@@ -1,0 +1,170 @@
+// All portfolio content lives here. Edit this file to update the site.
+
+export type Area = "data" | "web" | "mobile" | "software";
+
+export const areas: Record<Area, { label: string; color: string }> = {
+  data: { label: "Data and visualization", color: "var(--c-data)" },
+  web: { label: "Web", color: "var(--c-web)" },
+  mobile: { label: "Mobile", color: "var(--c-mobile)" },
+  software: { label: "Software engineering", color: "var(--c-software)" },
+};
+
+export type Link = { label: string; href: string };
+
+export type Project = {
+  id: string;
+  name: string;
+  area: Area;
+  kind: string;
+  // Timeline: month numbers in 2026 (1 = January). Approximate, from repo dates.
+  start: number;
+  end: number;
+  when: string;
+  summary: string;
+  did: string[];
+  stack: string[];
+  links: Link[];
+  featured: boolean;
+  role?: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: "beyond-the-scoreline",
+    name: "Beyond the Scoreline",
+    area: "data",
+    kind: "Data story",
+    start: 11.9,
+    end: 12.8,
+    when: "Dec 2026",
+    role: "Design and build",
+    summary:
+      "A scroll-driven data story of Cristiano Ronaldo's biggest nights, from Champions League finals and Clásicos to Euro and Nations League knockouts. Every match has its own page.",
+    did: [
+      "Combined StatsBomb open event data with FBref, WhoScored (Opta), UEFA and Wikipedia data for each match.",
+      "Trained my own expected-goals (xG) model with scikit-learn on StatsBomb shot data.",
+      "Designed and built the shot maps, xG timelines, animated goal replays and match ratings.",
+    ],
+    stack: ["Python", "pandas", "scikit-learn", "Next.js", "D3", "Vercel"],
+    links: [{ label: "Open the live site", href: "https://beyond-the-scoreline.vercel.app" }],
+    featured: true,
+  },
+  {
+    id: "tabish-dental-clinic",
+    name: "Tabish Dental Clinic",
+    area: "web",
+    kind: "Client website",
+    start: 11.95,
+    end: 12.8,
+    when: "Dec 2026",
+    role: "Freelance, design and build",
+    summary:
+      "A website for Tabish Dental Clinic, commissioned directly by the clinic's owner.",
+    // TODO: add 2–3 lines on what the site does once it is live.
+    did: [],
+    stack: [],
+    // TODO: add { label: "Open the live site", href: "https://..." } once it is on Vercel.
+    links: [],
+    featured: true,
+  },
+  {
+    id: "kinnect",
+    name: "Kinnect",
+    area: "mobile",
+    kind: "Android app",
+    start: 10,
+    end: 11.85,
+    when: "Oct – Nov 2026",
+    role: "Team of two, built most features",
+    summary:
+      "A social networking app for Android, built over three course assignments.",
+    did: [
+      "Built posts with multiple photos, reactions and threaded comments, 24-hour stories, friends and search.",
+      "Added real-time chat, voice and video calls through Agora, and a marketplace.",
+      "Moved the backend from Firebase to PHP web services and MySQL, with an SQLite cache and offline sync on the phone.",
+    ],
+    stack: ["Kotlin", "Volley", "PHP", "MySQL", "SQLite", "FCM", "Agora RTC"],
+    links: [{ label: "View the code", href: "https://github.com/PS128bit/Kinnect_MobileApplication" }],
+    featured: true,
+  },
+  {
+    id: "meydan",
+    name: "Meydan",
+    area: "mobile",
+    kind: "Android app",
+    start: 10.6,
+    end: 11.95,
+    when: "Nov 2026",
+    role: "Team project",
+    summary:
+      "A booking marketplace that connects people with venue owners: futsal and cricket grounds, padel and squash courts, pools and event spaces.",
+    did: [
+      "Built all the player screens, including sign-up and login, then rebuilt the owner screens.",
+      "Built the backend: a MySQL server with local SQLite storage, so listings work offline and sync once the phone is back online.",
+    ],
+    stack: ["Kotlin", "XML layouts", "MySQL", "SQLite"],
+    links: [{ label: "View the code", href: "https://github.com/PS128bit/Meydan" }],
+    featured: true,
+  },
+  {
+    id: "apexucl",
+    name: "ApexUCL",
+    area: "software",
+    kind: "Desktop app",
+    start: 9.8,
+    end: 11.75,
+    when: "Oct – Nov 2026",
+    role: "Team of two",
+    summary:
+      "A tournament manager for the 36-team Swiss-model UEFA Champions League: league fixtures, standings and knockout brackets.",
+    did: [
+      "Wrote all 12 system sequence diagrams and the sequence diagrams for every use case.",
+      "Integrated the Java code, seeded with the real 2025/26 league phase: 36 clubs and 144 fixtures.",
+    ],
+    stack: ["Java", "JavaFX", "MySQL", "Maven"],
+    links: [{ label: "View the code", href: "https://github.com/PS128bit/ApexUCL" }],
+    featured: true,
+  },
+  {
+    id: "online-library",
+    name: "Online Library",
+    area: "web",
+    kind: "Web app",
+    start: 5,
+    end: 5.35,
+    when: "May 2026",
+    summary: "",
+    did: [],
+    stack: [],
+    links: [{ label: "Open the live site", href: "https://lms-nu-sandy.vercel.app" }],
+    featured: false,
+  },
+  {
+    id: "2d-cricket",
+    name: "2D Cricket",
+    area: "web",
+    kind: "Browser game",
+    start: 3.75,
+    end: 3.95,
+    when: "Mar 2026",
+    summary: "",
+    did: [],
+    stack: [],
+    links: [{ label: "View the code", href: "https://github.com/PS128bit/2D-Cricket-Web-Application" }],
+    featured: false,
+  },
+];
+
+export const skills: { group: string; items: string[] }[] = [
+  { group: "Data", items: ["Python", "pandas", "NumPy", "scikit-learn", "D3.js", "Jupyter"] },
+  { group: "Design", items: ["Figma", "UI/UX for web and mobile", "Wireframing", "Prototyping", "User research", "Usability testing"] },
+  { group: "Frontend", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"] },
+  { group: "Mobile and backend", items: ["Kotlin", "Android Studio", "Firebase", "PHP", "MySQL", "MongoDB", "SQLite"] },
+  { group: "Networking", items: ["VLSM", "OSPF, EIGRP, RIP", "Route redistribution", "ACLs", "NAT"] },
+];
+
+export const contact = {
+  email: "anasktk727@gmail.com",
+  github: "https://github.com/PS128bit",
+  linkedin: "https://www.linkedin.com/in/muhammad-anas-377653353/",
+};
