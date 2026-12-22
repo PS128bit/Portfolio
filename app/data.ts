@@ -11,6 +11,8 @@ export const areas: Record<Area, { label: string; color: string }> = {
 
 export type Link = { label: string; href: string };
 
+export type Art = "pitch" | "tooth" | "chat" | "court" | "bracket";
+
 export type Project = {
   id: string;
   name: string;
@@ -26,11 +28,13 @@ export type Project = {
   links: Link[];
   featured: boolean;
   role?: string;
+  art?: Art;
 };
 
 export const projects: Project[] = [
   {
     id: "beyond-the-scoreline",
+    art: "pitch",
     name: "Beyond the Scoreline",
     area: "data",
     kind: "Data story",
@@ -51,6 +55,7 @@ export const projects: Project[] = [
   },
   {
     id: "tabish-dental-clinic",
+    art: "tooth",
     name: "Tabish Dental Clinic",
     area: "web",
     kind: "Client website",
@@ -69,6 +74,7 @@ export const projects: Project[] = [
   },
   {
     id: "kinnect",
+    art: "chat",
     name: "Kinnect",
     area: "mobile",
     kind: "Android app",
@@ -89,6 +95,7 @@ export const projects: Project[] = [
   },
   {
     id: "meydan",
+    art: "court",
     name: "Meydan",
     area: "mobile",
     kind: "Android app",
@@ -108,6 +115,7 @@ export const projects: Project[] = [
   },
   {
     id: "apexucl",
+    art: "bracket",
     name: "ApexUCL",
     area: "software",
     kind: "Desktop app",
