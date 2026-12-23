@@ -5,6 +5,7 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource/silkscreen/400.css";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Muhammad Anas, designer and frontend engineer",
@@ -24,7 +25,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             These change the <html> tag before React loads, hence suppressHydrationWarning above. */}
         <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('ma-seen'))d.classList.add('seen');var t=localStorage.getItem('ma-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t}catch(e){}" }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics: page views and visitors, no cookies */}
+        <Analytics />
+      </body>
     </html>
   );
 }
