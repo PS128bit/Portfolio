@@ -29,6 +29,8 @@ export type Project = {
   featured: boolean;
   role?: string;
   art?: Art;
+  /** Figma prototype link; when set, the card gets a "See the Figma design" button */
+  figma?: string;
 };
 
 export const projects: Project[] = [
@@ -90,7 +92,10 @@ export const projects: Project[] = [
       "Moved the backend from Firebase to PHP web services and MySQL, with an SQLite cache and offline sync on the phone.",
     ],
     stack: ["Kotlin", "Volley", "PHP", "MySQL", "SQLite", "Firebase", "FCM", "Agora RTC", "XAMPP"],
-    links: [{ label: "View the code", href: "https://github.com/PS128bit/Kinnect_MobileApplication" }],
+    links: [
+      { label: "Try the live demo", href: "/kinnect" },
+      { label: "View the code", href: "https://github.com/PS128bit/Kinnect_MobileApplication" },
+    ],
     featured: true,
   },
   {
@@ -110,7 +115,12 @@ export const projects: Project[] = [
       "Built the backend: a MySQL server with local SQLite storage, so listings work offline and sync once the phone is back online.",
     ],
     stack: ["Kotlin", "XML layouts", "MySQL", "SQLite", "XAMPP"],
-    links: [{ label: "View the code", href: "https://github.com/PS128bit/Meydan" }],
+    links: [
+      { label: "Try the live demo", href: "/meydan" },
+      { label: "View the code", href: "https://github.com/PS128bit/Meydan" },
+    ],
+    // Paste the Figma prototype link here (Share → Copy link in prototype mode) to add a "See the Figma design" button.
+    figma: "",
     featured: true,
   },
   {

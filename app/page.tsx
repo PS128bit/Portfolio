@@ -177,7 +177,7 @@ function CaseStudy({ p, flip, lead }: { p: Project; flip: boolean; lead: boolean
         {p.links.length > 0 ? (
           <p className="case-links">
             {p.links.map((l, i) =>
-              l.href === "/apexucl" ? (
+              l.href.startsWith("/") ? (
                 <DemoLauncher key={l.href} href={l.href} label={l.label} className={`btn ${i === 0 ? "btn-emerald" : "btn-line"}`} />
               ) : (
                 <a key={l.href} className={`btn ${i === 0 ? "btn-emerald" : "btn-line"}`} href={l.href} target="_blank" rel="noreferrer">
@@ -185,6 +185,7 @@ function CaseStudy({ p, flip, lead }: { p: Project; flip: boolean; lead: boolean
                 </a>
               ),
             )}
+            {p.figma && <DemoLauncher href={p.figma} figma={p.figma} label="See the Figma design" className="btn btn-line" />}
           </p>
         ) : (
           <p className="case-note">The live site and full case study are on the way.</p>
