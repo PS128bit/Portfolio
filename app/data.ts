@@ -35,6 +35,31 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "meydan",
+    art: "court",
+    name: "Meydan",
+    area: "mobile",
+    kind: "Android app",
+    start: 10.6,
+    end: 11.95,
+    when: "Nov 2026",
+    role: "Team project",
+    summary:
+      "A booking marketplace that connects people with venue owners: futsal and cricket grounds, padel and squash courts, pools and event spaces.",
+    did: [
+      "Built all the player screens, including sign-up and login, then rebuilt the owner screens.",
+      "Built the backend: a MySQL server with local SQLite storage, so listings work offline and sync once the phone is back online.",
+    ],
+    stack: ["Kotlin", "XML layouts", "MySQL", "SQLite", "XAMPP"],
+    links: [
+      { label: "Try the live demo", href: "/meydan" },
+      { label: "View the code", href: "https://github.com/PS128bit/Meydan" },
+    ],
+    // Paste the Figma prototype link here (Share → Copy link in prototype mode) to add a "See the Figma design" button.
+    figma: "",
+    featured: true,
+  },
+  {
     id: "beyond-the-scoreline",
     art: "pitch",
     name: "Beyond the Scoreline",
@@ -96,31 +121,6 @@ export const projects: Project[] = [
       { label: "Try the live demo", href: "/kinnect" },
       { label: "View the code", href: "https://github.com/PS128bit/Kinnect_MobileApplication" },
     ],
-    featured: true,
-  },
-  {
-    id: "meydan",
-    art: "court",
-    name: "Meydan",
-    area: "mobile",
-    kind: "Android app",
-    start: 10.6,
-    end: 11.95,
-    when: "Nov 2026",
-    role: "Team project",
-    summary:
-      "A booking marketplace that connects people with venue owners: futsal and cricket grounds, padel and squash courts, pools and event spaces.",
-    did: [
-      "Built all the player screens, including sign-up and login, then rebuilt the owner screens.",
-      "Built the backend: a MySQL server with local SQLite storage, so listings work offline and sync once the phone is back online.",
-    ],
-    stack: ["Kotlin", "XML layouts", "MySQL", "SQLite", "XAMPP"],
-    links: [
-      { label: "Try the live demo", href: "/meydan" },
-      { label: "View the code", href: "https://github.com/PS128bit/Meydan" },
-    ],
-    // Paste the Figma prototype link here (Share → Copy link in prototype mode) to add a "See the Figma design" button.
-    figma: "",
     featured: true,
   },
   {
