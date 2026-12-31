@@ -77,8 +77,10 @@ export const projects: Project[] = [
       "Turns the numbers into a 3D view of the city in smog, with a dial for the month and a spiral of every day.",
     ],
     stack: ["Python", "SQL", "dbt", "DuckDB", "pandas", "GitHub Actions", "Next.js", "Three.js", "D3", "Vercel"],
-    // TODO: add { label: "View the code", href: "https://github.com/PS128bit/airlens-pk" } once the repository is public.
-    links: [{ label: "Open the live site", href: "https://airlens-pk.vercel.app" }],
+    links: [
+      { label: "Open the live site", href: "https://airlens-pk.vercel.app" },
+      { label: "View the code", href: "https://github.com/PS128bit/airlens-pk" },
+    ],
     featured: true,
   },
   {
