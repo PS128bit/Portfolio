@@ -11,7 +11,7 @@ export const areas: Record<Area, { label: string; color: string }> = {
 
 export type Link = { label: string; href: string };
 
-export type Art = "pitch" | "tooth" | "chat" | "court" | "bracket";
+export type Art = "pitch" | "tooth" | "chat" | "court" | "bracket" | "skyline";
 
 export type Project = {
   id: string;
@@ -57,6 +57,28 @@ export const projects: Project[] = [
     ],
     // Paste the Figma prototype link here (Share → Copy link in prototype mode) to add a "See the Figma design" button.
     figma: "",
+    featured: true,
+  },
+  {
+    id: "airlens-pk",
+    art: "skyline",
+    name: "AirLens PK",
+    area: "data",
+    kind: "Data pipeline and dashboard",
+    start: 12.75,
+    end: 13,
+    when: "Dec 2026",
+    role: "Personal project",
+    summary:
+      "How much can we trust the smog numbers for Lahore and Islamabad? A daily pipeline checks the air quality readings since 2019, and the site lets you stand on a rooftop and see what each month looked like.",
+    did: [
+      "Loads hourly readings from 62 monitors and the weather every day, and labels each reading as usable or not.",
+      "Finds the gaps: in 2022, Lahore's US monitor gave a usable reading on only 27% of days.",
+      "Turns the numbers into a 3D view of the city in smog, with a dial for the month and a spiral of every day.",
+    ],
+    stack: ["Python", "SQL", "dbt", "DuckDB", "pandas", "GitHub Actions", "Next.js", "Three.js", "D3", "Vercel"],
+    // TODO: add { label: "View the code", href: "https://github.com/PS128bit/airlens-pk" } once the repository is public.
+    links: [{ label: "Open the live site", href: "https://airlens-pk.vercel.app" }],
     featured: true,
   },
   {

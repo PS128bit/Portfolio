@@ -377,7 +377,7 @@ export default function Home() {
             head={
               <div className="section-head">
                 <h2>Selected work</h2>
-                <p className="section-sub">Five projects from this year: two Android apps you can try, a data story, a client website and a Champions League manager.</p>
+                <p className="section-sub">Six projects from this year: two Android apps you can try, a smog dashboard, a data story, a client website and a Champions League manager.</p>
               </div>
             }
           >
