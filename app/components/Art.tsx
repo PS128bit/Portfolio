@@ -77,6 +77,25 @@ export default function Art({ kind }: { kind: ArtKind }) {
           ))}
         </svg>
       );
+    case "skyline":
+      // A mosque and rooftops fading into bands of smog, seen from a roof.
+      return (
+        <svg {...common}>
+          <circle className="dot goal" cx="312" cy="58" r="15" style={{ animationDelay: "1s" }} />
+          {[92, 252].map((x) => (
+            <path key={x} className="draw" pathLength={1} d={`M${x - 7} 172V74h-4v-6h22v6h-4v98M${x - 6} 68V54c0-10 6-12 6-20 0 8 6 10 6 20v14`} />
+          ))}
+          <path className="draw" pathLength={1} d="M112 172v-46h120v46" />
+          <path className="draw" pathLength={1} d="M146 126c-12-24 14-34 26-56 12 22 38 32 26 56" />
+          <path className="draw" pathLength={1} d="M114 126c-6-14 6-20 14-32 6 9 12 14 15 20M230 126c6-14-6-20-14-32-6 9-12 14-15 20" />
+          <path className="draw" pathLength={1} d="M160 172v-18c0-10 8-12 12-18 4 6 12 8 12 18v18" />
+          <path className="draw" pathLength={1} d="M20 196h34v-18h30v18h52v-12h40v12h60v-22h38v22h30v-14h32v14h44" />
+          <path className="draw" pathLength={1} d="M20 226h360M20 240h360M80 226v14M150 226v14M220 226v14M290 226v14M350 226v14" />
+          {[[286, 116, 9], [310, 104, 6], [334, 122, 11], [360, 108, 5], [300, 140, 7], [352, 146, 8], [48, 110, 7], [30, 138, 10], [64, 146, 5], [326, 156, 5], [46, 82, 4]].map(([cx, cy, r], i) => (
+            <circle key={i} className="dot" cx={cx} cy={cy} r={r} style={{ animationDelay: `${1.1 + i * 0.07}s` }} />
+          ))}
+        </svg>
+      );
     case "bracket": {
       // An 8-team knockout bracket narrowing to a trophy.
       return (
