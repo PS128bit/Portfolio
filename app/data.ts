@@ -47,8 +47,8 @@ export const projects: Project[] = [
     summary:
       "A booking marketplace that connects people with venue owners: futsal and cricket grounds, padel and squash courts, pools and event spaces.",
     did: [
-      "Built the app's 23 screens: 16 for sign-up, login and players, then a rebuild of the 7 owner screens.",
-      "Designed the 10-table MySQL database and built the SQLite copy on the phone, so listings work offline and sync once it is back online.",
+      "Built all 23 screens: 16 for sign-up, login and players, and 7 for ground owners.",
+      "Built the backend: 31 PHP endpoints and a 10-table MySQL database, with SQLite storage on the phone so listings work offline and sync once it is back online.",
     ],
     stack: ["Kotlin", "XML layouts", "MySQL", "SQLite", "XAMPP"],
     links: [
