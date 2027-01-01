@@ -47,8 +47,8 @@ export const projects: Project[] = [
     summary:
       "A booking marketplace that connects people with venue owners: futsal and cricket grounds, padel and squash courts, pools and event spaces.",
     did: [
-      "Built all the player screens, including sign-up and login, then rebuilt the owner screens.",
-      "Built the backend: a MySQL server with local SQLite storage, so listings work offline and sync once the phone is back online.",
+      "Built the app's 23 screens: 16 for sign-up, login and players, then a rebuild of the 7 owner screens.",
+      "Designed the 10-table MySQL database and built the SQLite copy on the phone, so listings work offline and sync once it is back online.",
     ],
     stack: ["Kotlin", "XML layouts", "MySQL", "SQLite", "XAMPP"],
     links: [
@@ -97,10 +97,10 @@ export const projects: Project[] = [
       "A scroll-driven data story of Cristiano Ronaldo's biggest nights, from Champions League finals and Clásicos to Euro and Nations League knockouts. Every match has its own page.",
     did: [
       "Combined StatsBomb open event data with FBref, WhoScored (Opta), UEFA and Wikipedia data for each match.",
-      "Trained my own expected-goals (xG) model with scikit-learn on StatsBomb shot data.",
+      "Trained my own expected-goals (xG) model on 60,335 shots from 2,451 matches. On 12,128 shots it had never seen, it scored a ROC AUC of 0.816, level with StatsBomb's own xG at 0.811.",
       "Designed and built the shot maps, xG timelines, animated goal replays and match ratings.",
     ],
-    stack: ["Python", "pandas", "scikit-learn", "Next.js", "D3", "Vercel"],
+    stack: ["Python", "pandas", "scikit-learn", "XGBoost", "Next.js", "D3", "Vercel"],
     links: [{ label: "Open the live site", href: "https://beyond-the-scoreline.vercel.app" }],
     featured: true,
   },
@@ -138,7 +138,7 @@ export const projects: Project[] = [
     did: [
       "Built posts with multiple photos, reactions and threaded comments, 24-hour stories, friends and search.",
       "Added real-time chat, voice and video calls through Agora, and a marketplace.",
-      "Moved the backend from Firebase to PHP web services and MySQL, with an SQLite cache and offline sync on the phone.",
+      "Moved the backend from Firebase to 50 PHP endpoints and a 22-table MySQL database, with an SQLite cache and offline sync on the phone.",
     ],
     stack: ["Kotlin", "Volley", "PHP", "MySQL", "SQLite", "Firebase", "FCM", "Agora RTC", "XAMPP"],
     links: [
@@ -162,6 +162,7 @@ export const projects: Project[] = [
     did: [
       "Wrote all 12 system sequence diagrams and the sequence diagrams for every use case.",
       "Integrated the Java code, seeded with the real 2025/26 league phase: 36 clubs and 144 fixtures.",
+      "In 1,000 test runs of the web demo's Swiss draw, every one gave a full 144-match schedule that passed all 6 rule checks.",
     ],
     stack: ["Java", "JavaFX", "MySQL", "Maven", "XAMPP"],
     links: [
