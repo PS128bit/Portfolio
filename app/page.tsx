@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { about, areas, contact, githubUser, principles, projects, record, services, skills, type Area, type Project } from "./data";
 import Reveal from "./components/Reveal";
 import Nav from "./components/Nav";
@@ -186,6 +187,11 @@ function CaseStudy({ p, flip, lead }: { p: Project; flip: boolean; lead: boolean
               ),
             )}
             {p.figma && <DemoLauncher href={p.figma} figma={p.figma} label="See the Figma design" className="btn btn-line" />}
+            {p.writeup && (
+              <Link className="btn btn-line" href={p.writeup}>
+                Read how I built it
+              </Link>
+            )}
           </p>
         ) : (
           <p className="case-note">The live site and full case study are on the way.</p>
