@@ -31,6 +31,8 @@ export type Project = {
   art?: Art;
   /** Figma prototype link; when set, the card gets a "See the Figma design" button */
   figma?: string;
+  /** Page with the full write-up; when set, the card gets a "Read how I built it" button */
+  writeup?: string;
 };
 
 export const projects: Project[] = [
@@ -103,6 +105,7 @@ export const projects: Project[] = [
     stack: ["Python", "pandas", "scikit-learn", "Next.js", "D3", "Vercel"],
     links: [{ label: "Open the live site", href: "https://beyond-the-scoreline.vercel.app" }],
     featured: true,
+    writeup: "/beyond-the-scoreline",
   },
   {
     id: "tabish-dental-clinic",

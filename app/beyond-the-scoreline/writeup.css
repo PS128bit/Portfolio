@@ -1,0 +1,314 @@
+/* The Beyond the Scoreline write-up. Colours and fonts come from globals.css. */
+
+.wu-col {
+  max-width: calc(720px + 2 * var(--gutter));
+}
+
+.wu-top {
+  padding-block: 28px clamp(44px, 7vw, 76px);
+  color: var(--white);
+  background:
+    radial-gradient(50% 80% at 100% 0%, rgba(212, 167, 44, 0.14), transparent 70%),
+    var(--emerald-900);
+}
+
+.wu-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+
+.wu-top h1 {
+  margin-top: clamp(28px, 5vw, 52px);
+  font-family: var(--display);
+  font-size: clamp(56px, 10vw, 104px);
+  line-height: 0.86;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.wu-deck {
+  margin: 24px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.3;
+}
+
+.wu-by {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.wu-body {
+  padding-block: clamp(20px, 4vw, 40px) clamp(64px, 9vw, 104px);
+}
+
+.wu-body section {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.wu-body h2 {
+  font-family: var(--display);
+  font-size: clamp(38px, 5vw, 52px);
+  line-height: 0.95;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+
+.wu-body h3 {
+  margin-top: 36px;
+  font-size: 21px;
+  color: var(--heading);
+}
+
+.wu-body p {
+  margin: 16px 0 0;
+}
+
+.wu-body section > ul {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding-left: 22px;
+}
+
+.wu-body li::marker {
+  color: var(--accent-text);
+}
+
+.wu-body p a:not(.btn) {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+.wu-body .wu-note {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.wu-scroll {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.wu-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wu-body caption {
+  padding-bottom: 8px;
+  text-align: left;
+  font-weight: 650;
+  color: var(--heading);
+}
+
+.wu-body th,
+.wu-body td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-weight: 400;
+}
+
+.wu-body th:first-child {
+  text-align: left;
+}
+
+.wu-body thead th {
+  font-size: 14px;
+  color: var(--ink-soft);
+  vertical-align: bottom;
+}
+
+.wu-body .is-mine > * {
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.wu-body .wu-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Training runs chart ---------- */
+
+.runs {
+  --mine: #137a56;
+  --statsbomb: #c9861a;
+  --logistic: #5b6fc4;
+  margin: 24px 0 0;
+}
+
+:root[data-theme="dark"] .runs {
+  --mine: #2fa37a;
+  --logistic: #7f8fe0;
+}
+
+.runs figcaption {
+  font-weight: 650;
+  font-size: 15px;
+  color: var(--heading);
+}
+
+.runs-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 8px 0 14px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.runs-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.runs-mark {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* Each model has its own shape as well as its own colour. */
+.runs-mark.is-mine {
+  border-radius: 50%;
+  background: var(--mine);
+}
+
+.runs-mark.is-statsbomb {
+  background: var(--statsbomb);
+  rotate: 45deg;
+  scale: 0.85;
+}
+
+.runs-mark.is-logistic {
+  border-radius: 2px;
+  background: var(--logistic);
+  scale: 0.85;
+}
+
+.runs-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding-right: 20px;
+}
+
+.runs-name {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.runs-track {
+  position: relative;
+  height: 44px;
+}
+
+.runs-grid {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.runs-track .runs-mark {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.runs-axis .runs-track {
+  height: 24px;
+}
+
+.runs-axis .runs-track span {
+  position: absolute;
+  top: 4px;
+  translate: -50% 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.runs-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 6px);
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--emerald-950);
+  color: var(--white);
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1px var(--line);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.runs-tip > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.runs-row:hover .runs-tip {
+  opacity: 1;
+}
+
+.runs summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.runs details .wu-scroll {
+  margin-top: 4px;
+}
+
+@media (max-width: 560px) {
+  .runs-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .runs-name {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  /* every second tick label, so they don't touch */
+  .runs-axis .runs-track span:nth-child(even) {
+    display: none;
+  }
+}
+
+.wu-score {
+  white-space: nowrap;
+}
